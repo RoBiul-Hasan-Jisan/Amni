@@ -20,18 +20,30 @@ import {
 } from "lucide-react";
 import { useSession } from "next-auth/react";
 
+<<<<<<< HEAD:src/frontend/components/layout/sidebar.tsx
 import { cn } from "@/shared/utils";
 import { topics, Topic } from "@/shared/topics-data";
 import { Button } from "@/frontend/components/ui/button";
 import { Art, type ArtName } from "@/frontend/components/study/art";
 import { Logo } from "@/frontend/components/study/logo";
 import { TopicSearch } from "@/frontend/components/layout/topic-search";
+=======
+import { cn } from "@/lib/utils";
+import { topics, Topic } from "@/lib/topics-data";
+import { Button } from "@/components/ui/button";
+import { Art, type ArtName } from "@/components/study/art";
+import { Logo } from "@/components/study/logo";
+import { TopicSearch } from "@/components/layout/topic-search";
+>>>>>>> 385e01564d52ed49a9f5b4e16f07c5e185c050d9:F/src/components/layout/sidebar.tsx
 
 export const NAV: { href: string; label: string; art: ArtName }[] = [
   { href: "/", label: "Home", art: "home" },
   { href: "/learn", label: "Learn", art: "map" },
+<<<<<<< HEAD:src/frontend/components/layout/sidebar.tsx
   { href: "/pathway", label: "AI Engineer", art: "medal" },
   { href: "/billing", label: "Pro", art: "shield" },
+=======
+>>>>>>> 385e01564d52ed49a9f5b4e16f07c5e185c050d9:F/src/components/layout/sidebar.tsx
   { href: "/dashboard", label: "Progress", art: "medal" },
 ];
 

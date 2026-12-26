@@ -5,11 +5,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Menu } from "lucide-react";
+<<<<<<< HEAD:src/frontend/components/layout/shell.tsx
 import { NAV, Sidebar } from "@/frontend/components/layout/sidebar";
 import { Art } from "@/frontend/components/study/art";
 import { Logo } from "@/frontend/components/study/logo";
 import { Scene } from "@/frontend/components/study/scene";
 import { cn } from "@/shared/utils";
+=======
+import { NAV, Sidebar } from "@/components/layout/sidebar";
+import { Art } from "@/components/study/art";
+import { Logo } from "@/components/study/logo";
+import { Scene } from "@/components/study/scene";
+import { cn } from "@/lib/utils";
+>>>>>>> 385e01564d52ed49a9f5b4e16f07c5e185c050d9:F/src/components/layout/shell.tsx
 
 /** Side menu on desktop; top bar, drawer and floating tab bar on phones. */
 export function AppShell({ children }: { children: React.ReactNode }) {

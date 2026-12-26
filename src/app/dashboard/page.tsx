@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+<<<<<<< HEAD:src/app/dashboard/page.tsx
 import { auth } from "@/backend/lib/auth";
 import { collections, type QuizAttempt } from "@/backend/lib/db";
 import { AppShell } from "@/frontend/components/layout/shell";
@@ -9,6 +10,15 @@ import { ProgressOverview } from "@/frontend/components/learn/progress-tracker";
 import { SignOutButton } from "@/frontend/components/layout/sign-out-button";
 import { Mascot } from "@/frontend/components/study/mascot";
 import { topics } from "@/shared/topics-data";
+=======
+import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/db";
+import { AppShell } from "@/components/layout/shell";
+import { ProgressOverview } from "@/components/learn/progress-tracker";
+import { SignOutButton } from "@/components/layout/sign-out-button";
+import { Mascot } from "@/components/study/mascot";
+import { topics } from "@/lib/topics-data";
+>>>>>>> 385e01564d52ed49a9f5b4e16f07c5e185c050d9:F/src/app/dashboard/page.tsx
 
 export const metadata = { title: "Your dashboard" };
 

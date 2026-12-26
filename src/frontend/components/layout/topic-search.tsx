@@ -2,8 +2,13 @@
 
 import * as React from "react";
 import Link from "next/link";
+<<<<<<< HEAD:src/frontend/components/layout/topic-search.tsx
 import { Input } from "@/frontend/components/ui/input";
 import { topics } from "@/shared/topics-data";
+=======
+import { Input } from "@/components/ui/input";
+import { topics } from "@/lib/topics-data";
+>>>>>>> 385e01564d52ed49a9f5b4e16f07c5e185c050d9:F/src/components/layout/topic-search.tsx
 
 export function TopicSearch({ onNavigate }: { onNavigate?: () => void }) {
   const [query, setQuery] = React.useState("");

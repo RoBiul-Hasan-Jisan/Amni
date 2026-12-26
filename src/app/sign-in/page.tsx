@@ -4,6 +4,7 @@ import * as React from "react";
 import { Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+<<<<<<< HEAD:src/app/sign-in/page.tsx
 import { emailSignIn, resetPassword } from "@/frontend/lib/firebase-client";
 import { Loader2 } from "lucide-react";
 
@@ -11,6 +12,15 @@ import { AuthFrame } from "@/frontend/components/study/auth-frame";
 import { Button } from "@/frontend/components/ui/button";
 import { Input } from "@/frontend/components/ui/input";
 import { Label } from "@/frontend/components/ui/label";
+=======
+import { signIn } from "next-auth/react";
+import { Loader2 } from "lucide-react";
+
+import { AuthFrame } from "@/components/study/auth-frame";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+>>>>>>> 385e01564d52ed49a9f5b4e16f07c5e185c050d9:F/src/app/sign-in/page.tsx
 
 export default function SignInPage() {
   return (
