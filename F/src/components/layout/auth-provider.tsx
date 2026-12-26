@@ -11,7 +11,7 @@ import { ThemeProvider } from "@/components/layout/theme-provider";
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   return (
     <SessionProvider>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <ThemeProvider attribute="class" forcedTheme="light" disableTransitionOnChange>
         {children}
       </ThemeProvider>
     </SessionProvider>
