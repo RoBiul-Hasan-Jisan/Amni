@@ -17,15 +17,21 @@ import {
   Shield,
   Brain,
   X,
-  Home,
-  BookOpen,
-  LayoutDashboard,
 } from "lucide-react";
 import { useSession } from "next-auth/react";
 
 import { cn } from "@/lib/utils";
 import { topics, Topic } from "@/lib/topics-data";
 import { Button } from "@/components/ui/button";
+import { Art, type ArtName } from "@/components/study/art";
+import { Logo } from "@/components/study/logo";
+import { TopicSearch } from "@/components/layout/topic-search";
+
+export const NAV: { href: string; label: string; art: ArtName }[] = [
+  { href: "/", label: "Home", art: "home" },
+  { href: "/learn", label: "Learn", art: "map" },
+  { href: "/dashboard", label: "Progress", art: "medal" },
+];
 
 const iconMap: Record<string, React.ReactNode> = {
   layers: <Layers className="h-4 w-4" />,
@@ -115,11 +121,11 @@ export function Sidebar({
       {/* SIDEBAR */}
       <aside
         className={cn(
-          "fixed top-14 left-0 z-50 h-[calc(100vh-56px)] w-72",
-          "bg-background border-r border-border",
+          "fixed top-0 left-0 z-50 h-dvh w-72 shrink-0",
+          "bg-white/95 lg:bg-white/85 backdrop-blur-md",
           "overflow-y-auto",
           "transition-transform duration-300 ease-in-out",
-          "lg:sticky lg:top-14 lg:translate-x-0",
+          "lg:sticky lg:translate-x-0",
           isMobileOpen
             ? "translate-x-0"
             : "-translate-x-full",
@@ -141,41 +147,17 @@ export function Sidebar({
           </div>
 
           <div className="space-y-6">
-
-            {/* MAIN */}
-            <div>
-              <h3 className="meta-label px-3 mb-2">Main</h3>
-
-              <div className="space-y-1">
-
-                <NavItem
-                  href="/"
-                  icon={<Home className="h-4 w-4" />}
-                  label="Home"
-                  pathname={pathname}
-                  onClick={handleNavigate}
-                />
-
-                <NavItem
-                  href="/learn"
-                  icon={<BookOpen className="h-4 w-4" />}
-                  label="All topics"
-                  pathname={pathname}
-                  onClick={handleNavigate}
-                />
-
-                {status === "authenticated" && (
-                  <NavItem
-                    href="/dashboard"
-                    icon={<LayoutDashboard className="h-4 w-4" />}
-                    label="Dashboard"
-                    pathname={pathname}
-                    onClick={handleNavigate}
-                  />
-                )}
-
-              </div>
-            </div>
+            <div className="hidden lg:block"><Logo /></div>
+            <TopicSearch onNavigate={handleNavigate} />
+            <nav aria-label="Main" className="flex flex-col gap-1.5">
+              {NAV.filter((n) => n.href !== "/dashboard" || status === "authenticated").concat(status === "authenticated" ? [] : [{ href: "/sign-in", label: "Sign in", art: "shield" as const }]).map((n) => (
+                <Link key={n.href} href={n.href} onClick={handleNavigate} aria-current={pathname === n.href ? "page" : undefined}
+                  className={cn("group flex min-h-13 items-center gap-3 rounded-2xl px-2.5 font-extrabold transition active:scale-[0.97]", pathname === n.href ? "bg-accent text-accent-foreground" : "hover:bg-accent")}>
+                  <Art name={n.art} size={38} className="transition group-hover:-rotate-6 group-hover:scale-110" />
+                  {n.label}
+                </Link>
+              ))}
+            </nav>
 
             {/* TOPICS */}
             <div>
@@ -207,44 +189,6 @@ export function Sidebar({
 }
 
 /* ========================================
-   NAV ITEM
-======================================== */
-
-function NavItem({
-  href,
-  icon,
-  label,
-  pathname,
-  onClick,
-}: {
-  href: string;
-  icon: React.ReactNode;
-  label: string;
-  pathname: string;
-  onClick?: () => void;
-}) {
-  const isActive =
-    pathname === href ||
-    (href !== "/" && pathname.startsWith(href));
-
-  return (
-    <Link
-      href={href}
-      onClick={onClick}
-      className={cn(
-        "flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-all",
-        isActive
-          ? "bg-primary text-primary-foreground"
-          : "text-muted-foreground hover:bg-muted hover:text-foreground"
-      )}
-    >
-      {icon}
-      <span>{label}</span>
-    </Link>
-  );
-}
-
-/* ========================================
    TOPIC ITEM
 ======================================== */
 
@@ -270,7 +214,7 @@ function TopicItem({
       <button
         onClick={onToggle}
         className={cn(
-          "flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm transition-all",
+          "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm transition-all",
           isActive
             ? "bg-muted text-foreground font-medium"
             : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -313,7 +257,7 @@ function TopicItem({
                 href={href}
                 onClick={onNavigate}
                 className={cn(
-                  "block rounded-md px-3 py-1.5 text-sm transition-all",
+                  "block rounded-xl px-3 py-1.5 text-sm transition-all",
                   active
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
