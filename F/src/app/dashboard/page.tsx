@@ -5,9 +5,10 @@ import type { QuizAttempt } from "@prisma/client";
 
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { Header } from "@/components/layout/header";
+import { AppShell } from "@/components/layout/shell";
 import { ProgressOverview } from "@/components/learn/progress-tracker";
 import { SignOutButton } from "@/components/layout/sign-out-button";
+import { Mascot } from "@/components/study/mascot";
 import { topics } from "@/lib/topics-data";
 
 export const metadata = { title: "Your dashboard" };
@@ -30,11 +31,11 @@ export default async function DashboardPage() {
   const totalLessons = topics.reduce((acc, t) => acc + t.subtopics.length, 0);
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
+    <AppShell>
 
-      <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <Mascot cycle={["trophy", "jump"]} size={140} />
           <div>
             <p className="meta-label mb-1">signed in as {session.user.email}</p>
             <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold text-foreground">
@@ -63,7 +64,7 @@ export default async function DashboardPage() {
         <ProgressOverview />
 
         {recentAttempts.length > 0 && (
-          <div className="mt-8 rounded-lg border border-border bg-card p-6">
+          <div className="mt-8 rounded-3xl bg-card shadow-[0_8px_24px_rgb(44_32_120/0.1)] p-6">
             <h2 className="mb-4 text-lg font-semibold text-foreground">Recent quiz attempts</h2>
             <ul className="divide-y divide-border">
               {recentAttempts.map((attempt: QuizAttempt) => (
@@ -87,14 +88,14 @@ export default async function DashboardPage() {
           Continue browsing the curriculum
           <ArrowRight className="h-4 w-4" />
         </Link>
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
+    <div className="rounded-3xl bg-card shadow-[0_8px_24px_rgb(44_32_120/0.1)] p-4">
       <div className="font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold text-foreground">
         {value}
       </div>

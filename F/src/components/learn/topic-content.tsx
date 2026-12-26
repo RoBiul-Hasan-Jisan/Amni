@@ -67,7 +67,7 @@ export function TopicContent({ topic, subtopic, children }: TopicContentProps) {
   const nextTopic = topics[currentTopicIndex + 1];
 
   return (
-    <div className="p-6 lg:p-8 max-w-4xl mx-auto"> {/* Added mx-auto for centering */}
+    <div className="mx-auto max-w-4xl rounded-3xl bg-white/95 p-5 shadow-[0_8px_24px_rgb(44_32_120/0.1)] sm:my-6 lg:p-8">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6 overflow-x-auto whitespace-nowrap">
         <Link href="/learn" className="hover:text-foreground transition-colors">

@@ -1,89 +1,40 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import {
-  Layers,
-  Cpu,
-  Code,
-  Box,
-  Database,
-  Globe,
-  Layout,
-  Settings,
-  Shield,
-  Brain,
-  ArrowRight,
-} from "lucide-react";
+import { Book, type CardColor } from "@/components/study/book";
+import { Mascot } from "@/components/study/mascot";
 import { topics } from "@/lib/topics-data";
-import { ProgressOverview } from "@/components/learn/progress-tracker";
+import { useProgress } from "@/components/learn/progress-tracker";
 
-const iconMap: Record<string, React.ReactNode> = {
-  layers: <Layers className="h-6 w-6" />,
-  cpu: <Cpu className="h-6 w-6" />,
-  code: <Code className="h-6 w-6" />,
-  box: <Box className="h-6 w-6" />,
-  database: <Database className="h-6 w-6" />,
-  globe: <Globe className="h-6 w-6" />,
-  layout: <Layout className="h-6 w-6" />,
-  settings: <Settings className="h-6 w-6" />,
-  shield: <Shield className="h-6 w-6" />,
-  brain: <Brain className="h-6 w-6" />,
-};
+const COLORS: CardColor[] = ["orange", "sky", "leaf", "grape", "bubblegum", "sun"];
 
 export default function LearnPage() {
+  const { getTopicProgress } = useProgress();
   return (
-    <div className="p-6 lg:p-8 max-w-5xl">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2 text-foreground">All Topics</h1>
-        <p className="text-muted-foreground">
-          Choose a topic to start learning. Each topic includes explanations,
-          visualizations, code examples, and practice questions.
-        </p>
+    <div className="mx-auto max-w-5xl p-5 lg:p-8">
+      <div className="mb-8 flex items-center justify-between gap-4">
+        <div>
+          <h1 className="text-4xl">What shall we learn?</h1>
+          <p className="mt-2 max-w-md text-muted-foreground">Pick a book. Your bar on each one fills as you finish lessons.</p>
+        </div>
+        <Mascot cycle={["wave", "juggle", "run"]} size={180} priority className="max-sm:h-28! max-sm:w-28!" />
       </div>
 
-      <div className="mb-8">
-        <ProgressOverview />
-      </div>
-
-      <h2 className="text-xl font-semibold mb-4 text-foreground">Browse Topics</h2>
-      <div className="grid gap-4">
-        {topics.map((topic) => (
-          <Link
-            key={topic.id}
-            href={`/learn/${topic.id}/${topic.subtopics[0]?.slug}`}
-            className="group flex items-center gap-4 p-4 bg-card rounded-lg border border-border hover:border-primary hover:shadow-md transition-all"
-          >
-            <div className="p-3 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors shrink-0">
-              {iconMap[topic.icon] || <Layers className="h-6 w-6" />}
-            </div>
-            <div className="flex-1 min-w-0">
-              <h2 className="font-semibold text-lg text-foreground group-hover:text-primary transition-colors">
-                {topic.title}
-              </h2>
-              <p className="text-sm text-muted-foreground line-clamp-1">
-                {topic.description}
-              </p>
-              <div className="flex flex-wrap gap-2 mt-2">
-                {topic.subtopics.slice(0, 4).map((subtopic) => (
-                  <span
-                    key={subtopic.id}
-                    className="text-xs px-2 py-1 bg-muted rounded text-muted-foreground"
-                  >
-                    {subtopic.title}
-                  </span>
-                ))}
-                {topic.subtopics.length > 4 && (
-                  <span className="text-xs px-2 py-1 bg-muted rounded text-muted-foreground">
-                    +{topic.subtopics.length - 4} more
-                  </span>
-                )}
-              </div>
-            </div>
-            <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
-          </Link>
+      <h2 className="mb-3 w-fit rounded-full bg-white/85 px-4 py-1.5 text-xl">Your bookshelf</h2>
+      <ul className="shelf grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]">
+        {topics.map((topic, i) => (
+          <li key={topic.id} className="shelf-slot">
+            <Book
+              href={`/learn/${topic.id}/${topic.subtopics[0]?.slug}`}
+              color={COLORS[i % COLORS.length]}
+              subject={`Module ${i + 1}`}
+              title={topic.title}
+              note={`${topic.subtopics.length} lessons`}
+              progress={getTopicProgress(topic.id) / 100}
+            />
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
