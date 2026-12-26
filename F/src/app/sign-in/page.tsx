@@ -5,8 +5,9 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { BookOpen, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
+import { AuthFrame } from "@/components/study/auth-frame";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -52,16 +53,7 @@ function SignInForm() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md flex-col justify-center px-4 py-16">
-      <Link href="/" className="mb-10 flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary">
-          <BookOpen className="h-4 w-4 text-primary-foreground" />
-        </div>
-        <span className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-foreground">
-          Amni
-        </span>
-      </Link>
-
+    <AuthFrame pose="wave" greeting="Welcome back, I kept your place">
       <h1 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold text-foreground">
         Sign in
       </h1>
@@ -112,6 +104,6 @@ function SignInForm() {
           Create one
         </Link>
       </p>
-    </div>
+    </AuthFrame>
   );
 }
